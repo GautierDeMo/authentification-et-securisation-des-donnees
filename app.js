@@ -2,11 +2,13 @@ var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
+require('dotenv').config()
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 const helloRouter = require('./routes/hello')
 const publicRouter = require('./routes/public.route')
+const privateRouter = require('./routes/private.route')
 
 var app = express();
 
@@ -20,5 +22,6 @@ app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/hello', helloRouter)
 app.use('/public', publicRouter)
+app.use('/private', privateRouter)
 
 module.exports = app;
