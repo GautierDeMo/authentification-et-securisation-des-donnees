@@ -1,14 +1,17 @@
-const pgp = require('pg-promise')
-const db = pgp(process.env.DATABASE_URL)
+const pgp = require('pg-promise')()
+const logger = require('../utils/v1/winstonLogger')
 
-// db.one('SELECT $1 AS value', 123)
-//   .then((data) => {
-//     console.log('DATA:', data.value)
-//   })
-//   .catch((error) => {
-//     console.log('ERROR:', error)
-//   })
+const dbClient = pgp(process.env.DATABASE_URL)
+const isConnectionOk = () => {
+  dbClient.connect()
+    .then(obj => {
+      logger.info("✅ Connexion à la base de données réussie !")
+      obj.done()
+    })
+    .catch(error => {
+      logger.error("❌ ERREUR de connexion à la base de données:" + error.message || error)
+    })
+  }
+isConnectionOk()
 
-
-
-module.exports = db
+module.exports = dbClient
