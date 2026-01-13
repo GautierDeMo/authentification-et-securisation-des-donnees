@@ -6,7 +6,7 @@ const privateRouter = express.Router()
 privateRouter.use(xApiKeyMiddleware)
 
 privateRouter.get('/', (req, res, next) => {
-  res.sendFile(path.join(__dirname, '../../views/private.html'))
+  res.sendFile(path.join(__dirname, '../../views/v1/private.html'))
 })
 
 module.exports = privateRouter

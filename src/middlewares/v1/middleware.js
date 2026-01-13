@@ -10,7 +10,7 @@ const v1Middlewares = [
   cookieParser(),
   express.json(),
   express.static(path.join(__dirname, '../../../public')),
-  express.urlencoded({ extended: false }),
+  express.urlencoded({ extended: true }),
   helmet,
   morganLogger,
   requestsLimiter
