@@ -1,0 +1,17 @@
+services:
+  postgres:
+    build: .
+    container_name: tp4
+    restart: always
+    environment:
+      - POSTGRES_USER=user1
+      - POSTGRES_PASSWORD=user1
+      - POSTGRES_DB=tp4
+      - LANG=fr_FR.utf8
+    ports:
+      - "5434:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+
+volumes:
+  pgdata:

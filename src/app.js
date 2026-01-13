@@ -4,8 +4,7 @@ var path = require('path');
 // import path from "path"
 var cookieParser = require('cookie-parser');
 // import cookieParser from "cookie-parser"
-/** First way to log something */
-// var logger = require('morgan');
+var logger = require('morgan');
 // import morgan from "morgan"
 const winston = require('winston')
 // import winston from "winston";
@@ -18,7 +17,7 @@ const levels = {
   debug: 5,
   silly: 6
 }
-const logger = winston.createLogger({
+const winstonLogger = winston.createLogger({
 
   level: 'info',
   format: winston.format.json(),
@@ -28,17 +27,17 @@ const logger = winston.createLogger({
     // - Write all logs with importance level of `error` or higher to `error.log`
     //   (i.e., error, fatal, but not other levels)
     //
-    new winston.transports.File({ filename: 'error.log', level: 'error' }),
+    new winston.transports.File({ filename: '../logs/error.log', level: 'error' }),
     //
     // - Write all logs with importance level of `info` or higher to `combined.log`
     //   (i.e., fatal, error, warn, and info, but not trace)
     //
-    new winston.transports.File({ filename: 'combined.log' }),
+    new winston.transports.File({ filename: '../logs/combined.log' }),
   ],
 });
 /** Add console log when I'm in dev environment */
 if (process.env.NODE_ENV !== 'production') {
-  logger.add(new winston.transports.Console({
+  winstonLogger.add(new winston.transports.Console({
     format: winston.format.simple(),
   }));
 }
