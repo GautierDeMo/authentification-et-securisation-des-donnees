@@ -2,7 +2,7 @@
 # VARIABLES
 ################################################################################
 
-@xApiKey=gdmv8F3rvsEHLxcRrAJdCmZtS8ujuW4QRJk
+@xApiKey=gdmv8F3rvsEHLxcRrAJdCmZtS8ujuW4QR
 
 ################################################################################
 # VARIABLES
@@ -15,12 +15,18 @@
 ### Hello
 GET http://localhost:3000/hello
 
+### Index
+GET http://localhost:3000/
+
 ### Public
 GET http://localhost:3000/public
 
 ### Private
 GET http://localhost:3000/private
 x-api-key: {{xApiKey}}
+
+### Users
+GET http://localhost:3000/users
 
 ################################################################################
 # GET ROUTES
