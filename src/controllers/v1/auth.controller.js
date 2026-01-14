@@ -67,6 +67,9 @@ const loginWeb = async (req, res, next) => {
     const { email, password } = req.body
     const user = await loginUser(email, password)
     if (user) {
+      req.session.user = {
+        id: user.id
+      }
       return res.redirect('/users/auth/parking')
     }
 

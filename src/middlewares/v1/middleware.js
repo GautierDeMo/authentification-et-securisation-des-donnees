@@ -5,6 +5,7 @@ const cookieParser = require('cookie-parser')
 const helmet = require('./httpResponseHeadersSecurity.middleware')
 const morganLogger = require('./logger.middleware')
 const requestsLimiter = require('./requestsLimit.middleware')
+const { sessionMiddleware } = require('./session.middleware')
 
 const v1Middlewares = [
   cookieParser(),
@@ -13,7 +14,8 @@ const v1Middlewares = [
   express.urlencoded({ extended: true }),
   helmet,
   morganLogger,
-  requestsLimiter
+  requestsLimiter,
+  sessionMiddleware
 ]
 
 module.exports = v1Middlewares

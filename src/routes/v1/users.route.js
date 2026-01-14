@@ -1,6 +1,7 @@
 const express = require('express')
 const path = require('path')
 const { registerAPI, registerWeb, loginApi, loginWeb } = require('../../controllers/v1/auth.controller')
+const { isAuthenticated } = require('../../middlewares/v1/isAuthenticatedMiddleware')
 const usersRouter = express.Router()
 
 usersRouter.get('/', function(req, res, next) {
@@ -12,7 +13,7 @@ usersRouter.get('/auth/register', function(req, res, next) {
 usersRouter.get('/auth/login', function(req, res, next) {
   res.sendFile(path.join(__dirname, '../../views/v1/login.html'))
 })
-usersRouter.get('/auth/parking', function(req, res, next) {
+usersRouter.get('/auth/parking', isAuthenticated, function(req, res, next) {
   res.sendFile(path.join(__dirname, '../../views/v1/parking.html'))
 })
 
