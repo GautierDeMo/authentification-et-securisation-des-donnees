@@ -71,7 +71,6 @@ const loginWeb = async (req, res, next) => {
         id: user.id,
         xApiKey: process.env.X_API_KEY
       }
-      req.headers['x-api-key'] = process.env.X_API_KEY
       return res.redirect('/users/auth/parking')
     }
 

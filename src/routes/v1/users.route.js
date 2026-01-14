@@ -1,7 +1,7 @@
 const express = require('express')
 const path = require('path')
 const { registerAPI, registerWeb, loginApi, loginWeb } = require('../../controllers/v1/auth.controller')
-const { isAuthenticated } = require('../../middlewares/v1/isAuthenticatedMiddleware')
+const { isAuthenticated } = require('../../middlewares/v1/isAuthenticated.middleware')
 const usersRouter = express.Router()
 
 usersRouter.get('/', function(req, res, next) {
