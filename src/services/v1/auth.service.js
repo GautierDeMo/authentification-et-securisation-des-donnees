@@ -1,4 +1,5 @@
 const dbClient = require("../../database/v1/client")
+const { hashPassword, comparePassword } = require("../../utils/v1/passwordHasher")
 
 const registerUser = async (email, password) => {
   const existingUser = await dbClient.oneOrNone(
@@ -7,7 +8,7 @@ const registerUser = async (email, password) => {
   )
   if (existingUser) throw new Error("email already exists.");
 
-  const hashedPassword = password
+  const hashedPassword = await hashPassword(password)
 
   const newUser = await dbClient.one(
     'INSERT INTO users(email, password_hash) VALUES($1, $2) RETURNING id, email, created_at',
@@ -17,14 +18,15 @@ const registerUser = async (email, password) => {
 }
 
 const loginUser = async (email, password) => {
-  const hashedPassword = password
-
   const user = await dbClient.oneOrNone(
-    'SELECT * FROM users WHERE email = $1 AND password_hash = $2',
-    [email, hashedPassword]
+    'SELECT * FROM users WHERE email = $1',
+    [email]
   )
+  if (!user) throw new Error("Invalid credentials");
 
-  if (user) return { id: user.id, email: user.email }
+  const match = await comparePassword(password, user.password_hash)
+
+  if (match) return { id: user.id, email: user.email }
   throw new Error("Invalid credentials")
 }
 
