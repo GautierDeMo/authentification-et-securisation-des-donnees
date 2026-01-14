@@ -1,15 +1,18 @@
-const { errors } = require("pg-promise")
 const { registerUser, loginUser } = require("../../services/v1/auth.service")
+const { isUserValid } = require("../../utils/v1/registerValidator")
 
 /** @type {import('express').RequestHandler} */
 const registerAPI = async (req, res, next) => {
   try {
     const { email, password } = req.body
+
+    const isRegisterOk = isUserValid(email, password)
+
     const user = await registerUser(email, password)
 
     return res.status(201).json({
       success: true,
-      message: "User créé",
+      message: isRegisterOk,
       user
     })
   } catch (error) {
@@ -46,10 +49,7 @@ const loginApi = async (req, res, next) => {
       return res.status(200).json({
         success: true,
         message: "User with email: " + email + " is connected",
-        user: {
-          id: user.id,
-          email: user.email
-        }
+        user
       })
     }
   } catch (error) {
