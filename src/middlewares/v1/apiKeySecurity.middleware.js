@@ -3,7 +3,7 @@ const logger = require('../../utils/v1/winstonLogger')
 const xApiKeyMiddleware = express.Router()
 
 xApiKeyMiddleware.use ((req, res, next) => {
-  const apiKey = req.headers['x-api-key']
+  const apiKey = req.headers['x-api-key'] || (req.session.user.xApiKey && process.env.X_API_KEY)
 
   if (!apiKey) {
     logger.info("Tentative d'accès à la route privée par l'IP " + req.ip)

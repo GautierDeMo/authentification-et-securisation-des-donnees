@@ -68,8 +68,10 @@ const loginWeb = async (req, res, next) => {
     const user = await loginUser(email, password)
     if (user) {
       req.session.user = {
-        id: user.id
+        id: user.id,
+        xApiKey: process.env.X_API_KEY
       }
+      req.headers['x-api-key'] = process.env.X_API_KEY
       return res.redirect('/users/auth/parking')
     }
 
