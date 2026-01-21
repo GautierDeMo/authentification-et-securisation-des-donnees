@@ -1,9 +1,10 @@
 const express = require('express')
-const indexRouter = express.Router()
-const path = require('path')
+const v1Router = express.Router()
 
-indexRouter.get('/', function(req, res, next) {
-  res.sendFile(path.join(__dirname, '../../views/v1/index.html'))
-})
+const v1ApiRouter = require('./api/index.api.route')
+const v1WebRouter = require('./web/index.web.route')
 
-module.exports = indexRouter
+v1Router.use('/api', v1ApiRouter)
+v1Router.use('/', v1WebRouter)
+
+module.exports = v1Router
