@@ -1,5 +1,5 @@
 const pgp = require('pg-promise')()
-const logger = require('../../utils/v1/winstonLogger')
+const logger = require('../../utils/v1/log/winstonLogger')
 
 const dbClient = pgp(process.env.DATABASE_URL)
 const isConnectionOk = () => {

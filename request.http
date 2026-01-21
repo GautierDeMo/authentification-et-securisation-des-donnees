@@ -3,8 +3,9 @@
 #------------------------------------------------------------------------------#
 
   @xApiKey=gdmv8F3rvsEHLxcRrAJdCmZtS8ujuW4QR
-  @email=test72785@test.com
-  @password=password
+  @email=test@outlook.com
+  @password=test
+  @token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NCwiZW1haWwiOiJ0ZXN0Nzc4NUB0ZXQuY29tIiwiaWF0IjoxNzY4NDg4NjUwLCJleHAiOjE3Njg0OTA0NTAsImF1ZCI6IndlYmFwcCIsImlzcyI6ImFwaS1yb3V0ZXIifQ.pv77ZwG4NrcvNbxK5o3m0XoTWqa2tdzs5u5f1afvqA0
 
 #------------------------------------------------------------------------------#
 # END VARIABLES
@@ -18,14 +19,20 @@
 # GET ROUTES
 #------------------------------------------------------------------------------#
 
-### Auth Login
-GET http://localhost:3000/users/auth/login
+### Auth Users
+GET http://localhost:3000/auth/users
 
-### Auth Parking
-GET http://localhost:3000/users/auth/parking
+### Auth Users Login
+GET http://localhost:3000/auth/users/login
 
-### Auth Register
-GET http://localhost:3000/users/auth/register
+### Auth Users Logout
+GET http://localhost:3000/auth/users/logout
+
+### Auth Users Parking
+GET http://localhost:3000/auth/users/parking
+
+### Auth Users Register
+GET http://localhost:3000/auth/users/register
 
 ### Hello
 GET http://localhost:3000/hello
@@ -38,10 +45,6 @@ GET http://localhost:3000/public
 
 ### Private
 GET http://localhost:3000/private
-x-api-key: {{xApiKey}}
-
-### Users
-GET http://localhost:3000/users
 
 #------------------------------------------------------------------------------#
 # END GET ROUTES
@@ -52,13 +55,13 @@ GET http://localhost:3000/users
 #------------------------------------------------------------------------------#
 
 ### Register user
-POST http://localhost:3000/users/auth/register
+POST http://localhost:3000/auth/users/register
 Content-Type: application/x-www-form-urlencoded
 
 email={{email}}&password={{password}}
 
 ### Login user
-POST http://localhost:3000/users/auth/login
+POST http://localhost:3000/auth/users/login
 Content-Type: application/x-www-form-urlencoded
 
 email={{email}}&{{password}}={{password}}
@@ -71,16 +74,33 @@ email={{email}}&{{password}}={{password}}
 # END WEB ROUTES
 ################################################################################
 
+# ---------------------------------------------------------------------------- #
+
 ################################################################################
 # API ROUTES
 ################################################################################
+
+#------------------------------------------------------------------------------#
+# GET ROUTES
+#------------------------------------------------------------------------------#
+
+GET http://localhost:3000/api/auth/users/privateJwt
+Content-Type: application/json
+
+{
+  "jwt": "{{token}}"
+}
+
+#------------------------------------------------------------------------------#
+# END GET ROUTES
+#------------------------------------------------------------------------------#
 
 #------------------------------------------------------------------------------#
 # POST ROUTES
 #------------------------------------------------------------------------------#
 
 ### Register user
-POST http://localhost:3000/users/api/auth/register
+POST http://localhost:3000/api/auth/users/register
 Content-Type: application/json
 
 {
@@ -89,7 +109,7 @@ Content-Type: application/json
 }
 
 ### Login user
-POST http://localhost:3000/users/api/auth/login
+POST http://localhost:3000/api/auth/users/login
 Content-Type: application/json
 
 {
